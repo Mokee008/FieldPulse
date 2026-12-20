@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f7f1e3;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(143, 200, 130, 0.10), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(236, 185, 70, 0.12), transparent 34%),
+      radial-gradient(circle at 50% 95%, rgba(181, 84, 44, 0.06), transparent 40%),
+      repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 39px,
+        rgba(102, 79, 56, 0.025) 40px
+      );
+    color: #2a1f15;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', 'Noto Sans Tamil', Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  html[lang='ta'] body,
+  html[lang='ta'] h1,
+  html[lang='ta'] h2,
+  html[lang='ta'] h3,
+  html[lang='ta'] h4 {
+    font-family: 'Noto Sans Tamil', 'Plus Jakarta Sans', system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+
+  /* High-contrast focus ring for outdoor usability */
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #2e6b25;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .almanac-card {
+    background-color: rgba(253, 251, 246, 0.92);
+    border: 1px solid #dfd3bc;
+    box-shadow: 0 2px 10px rgba(42, 31, 21, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .almanac-inset {
+    background-color: #f2ead9;
+    border: 1px solid #d9cbb0;
+  }
+
+  .touch-target {
+    min-height: 44px;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* Range input styled like brass field dial */
+input[type='range'].field-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: #e3d6be;
+  border: 1px solid #cbbca9;
+}
+
+input[type='range'].field-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #2e6b25;
+  border: 3px solid #fdfbf6;
+  box-shadow: 0 2px 6px rgba(28, 20, 13, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].field-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type='range'].field-slider.water::-webkit-slider-thumb {
+  background: #1c687a;
+}
+
+input[type='range'].field-slider.terra::-webkit-slider-thumb {
+  background: #b5542c;
+}
+
+input[type='range'].field-slider.harvest::-webkit-slider-thumb {
+  background: #b87d14;
+}
+
+/* Tactile button press */
+.tap-spring {
+  transition: transform 0.14s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.tap-spring:active {
+  transform: scale(0.97);
+}
