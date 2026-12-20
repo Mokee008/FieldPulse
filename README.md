@@ -1,3 +1,4 @@
+OUTPUT LINK : https://fieldpulseagri.netlify.app
 # FieldPulse
 
 **Field-first smart agriculture & crop management platform for Tamil Nadu** — combining FAO-56 agronomy engines, bilingual English/Tamil UX, live government & weather data ingestion, and an extension-officer triage dashboard.
